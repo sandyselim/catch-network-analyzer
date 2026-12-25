@@ -1,0 +1,470 @@
+
+/* ================================
+   CATCH - Network Intelligence
+   Main Stylesheet
+================================ */
+
+/* 1. Global Variables */
+
+:root {
+    --bg-primary: #080d19;
+    --bg-secondary: #0e1627;
+    --bg-card: #111c30;
+    --bg-hover: #17243b;
+
+    --accent-blue: #3685ff;
+    --accent-cyan: #36d9e8;
+
+    --text-primary: #f1f5ff;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    --border-color: #1e2b42;
+
+    --success: #28c997;
+
+    --sidebar-width: 250px;
+}
+
+/* 2. Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* 3. Main Layout */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 4. Sidebar */
+
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.brand {
+    margin-bottom: 55px;
+    padding-left: 10px;
+}
+
+.brand h2 {
+    font-size: 29px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.brand h2 span {
+    color: var(--accent-blue);
+    font-style: italic;
+}
+
+.brand p {
+    color: var(--text-muted);
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+.nav-label {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 0 10px 15px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    padding: 13px 12px;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    transition: 0.25s ease;
+}
+
+.nav-link:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.nav-link.active {
+    background: rgba(54, 133, 255, 0.13);
+    color: var(--accent-blue);
+    border-left: 3px solid var(--accent-blue);
+}
+
+.settings-label {
+    margin-top: 40px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px 8px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* 5. Status Indicators */
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+    margin-right: 7px;
+    box-shadow: 0 0 10px rgba(40, 201, 151, 0.5);
+}
+
+/* 6. Main Content */
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 35px 45px;
+    width: calc(100% - var(--sidebar-width));
+}
+
+/* 7. Topbar */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.breadcrumb {
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.topbar h1 {
+    font-size: 24px;
+    font-weight: 650;
+}
+
+.system-status {
+    background: rgba(40, 201, 151, 0.08);
+    border: 1px solid rgba(40, 201, 151, 0.2);
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    color: var(--success);
+}
+
+/* 8. Welcome Section */
+
+.welcome-section {
+    background:
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(54, 133, 255, 0.17),
+            transparent 35%
+        ),
+        linear-gradient(120deg, #111e35, #101a2d);
+
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 35px;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.eyebrow {
+    color: var(--accent-cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.welcome-section h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.welcome-section > div > p:last-child {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 550px;
+}
+
+/* 9. Statistics Cards */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 22px;
+    transition: 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(54, 133, 255, 0.5);
+}
+
+.stat-card p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.stat-card h3 {
+    font-size: 28px;
+    margin: 15px 0 8px;
+}
+
+.stat-card span {
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+/* 10. Section Headings */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+}
+
+.view-all {
+    color: var(--accent-blue);
+    font-size: 11px;
+}
+
+/* 11. Upload Area */
+
+.upload-section {
+    margin-bottom: 35px;
+}
+
+.upload-card {
+    background: var(--bg-card);
+    border: 1px dashed #344967;
+    border-radius: 12px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    text-align: center;
+    transition: 0.25s ease;
+}
+
+.upload-card:hover {
+    border-color: var(--accent-blue);
+    background: #131f35;
+}
+
+.upload-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: rgba(54, 133, 255, 0.12);
+    color: var(--accent-blue);
+    font-size: 26px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 15px;
+}
+
+.upload-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.upload-card > p {
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.primary-button {
+    background: var(--accent-blue);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 23px;
+    margin: 18px 0 12px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.primary-button:hover {
+    background: #246fe0;
+    box-shadow: 0 0 20px rgba(54, 133, 255, 0.25);
+}
+
+.upload-card .file-info {
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+/* 12. Recent Alerts */
+
+.empty-state {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 35px;
+    text-align: center;
+}
+
+.empty-state h3 {
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* 13. Responsive Design */
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-content {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main-content {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+        padding: 25px 18px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section {
+        padding: 25px;
+    }
+
+    .welcome-section h2 {
+        font-size: 25px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+}
+
+
+/* Upload Feedback */
+
+.upload-error {
+    color: #ff6b78;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.selected-file {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    max-width: 520px;
+    margin: 20px auto 0;
+    padding: 14px 16px;
+    background: rgba(54, 133, 255, 0.08);
+    border: 1px solid rgba(54, 133, 255, 0.25);
+    border-radius: 9px;
+    text-align: left;
+}
+
+.selected-file strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.selected-file p {
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.remove-file-button {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    color: #ff7b86;
+    background: transparent;
+    border: 1px solid rgba(255, 123, 134, 0.3);
+    border-radius: 6px;
+    font-size: 11px;
+    transition: 0.2s ease;
+}
+
+.remove-file-button:hover {
+    background: rgba(255, 123, 134, 0.1);
+}
